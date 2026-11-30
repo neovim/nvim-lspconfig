@@ -17,6 +17,10 @@
 --- Formatting is turned off, because the server formats the file on disk rather than the buffer and
 --- so corrupts unsaved changes ([dbt-labs/dbt#16814](https://github.com/dbt-labs/dbt/issues/16814)).
 ---
+--- The server starts in the project root directory by default, because `dbt lsp` looks for
+--- `profiles.yml` only in its working directory and `~/.dbt`
+--- ([dbt-labs/dbt#17344](https://github.com/dbt-labs/dbt/issues/17344)).
+---
 --- The server writes its compiled SQL to `target/.lsp/`, so it doesn't overwrite the output of
 --- `dbt run` and `dbt compile` in `target/`.
 ---
@@ -79,7 +83,15 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = { 'dbt', 'lsp' },
+  -- Needed due to https://github.com/dbt-labs/dbt/issues/17344: dbt lsp fails to load profiles.yml when nvim started
+  -- from parent directory of a dbt project.
+  cmd = function(dispatchers, config)
+    return vim.lsp.rpc.start({ 'dbt', 'lsp' }, dispatchers, {
+      cwd = config.cmd_cwd or config.root_dir,
+      env = config.cmd_env,
+      detached = config.detached,
+    })
+  end,
   cmd_env = { DBT_LSP_USE_TARGET_LSP = '1' },
   filetypes = { 'sql', 'dbt' },
   root_dir = function(bufnr, on_dir)
