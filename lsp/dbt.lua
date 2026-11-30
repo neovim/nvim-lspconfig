@@ -80,7 +80,8 @@ end
 ---@type vim.lsp.Config
 return {
   cmd = { 'dbt', 'lsp' },
-  cmd_env = { DBT_LSP_USE_TARGET_LSP = '1' },
+  -- DBT_INVOCATION_ENV labels the server's runs as `lsp` in dbt's telemetry, as dbt's VS Code extension does.
+  cmd_env = { DBT_INVOCATION_ENV = 'lsp', DBT_LSP_USE_TARGET_LSP = '1' },
   filetypes = { 'sql', 'dbt' },
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
