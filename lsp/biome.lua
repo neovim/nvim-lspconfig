@@ -7,6 +7,14 @@
 --- npm install [-g] @biomejs/biome
 --- ```
 ---
+--- Biome's `files.includes` setting controls which files Biome processes. Neovim uses `filetypes` to decide which
+--- buffers attach to the client, so it can attach to Markdown and YAML buffers excluded by `biome.json`.
+--- To attach only to CSS, JavaScript, and TypeScript buffers, set the client filetypes before enabling Biome.
+---
+--- ```lua
+--- vim.lsp.config('biome', { filetypes = { 'css', 'javascript', 'typescript' } })
+--- ```
+---
 --- ### Monorepo support
 ---
 --- `biome` supports monorepos by default. It will automatically find the `biome.json` corresponding to the package you are working on, as described in the [documentation](https://biomejs.dev/guides/big-projects/#monorepo). This works without the need of spawning multiple instances of `biome`, saving memory.
