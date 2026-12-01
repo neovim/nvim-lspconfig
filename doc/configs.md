@@ -2649,7 +2649,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "c", "css", "gitcommit", "go", "haskell", "html", "java", "javascript", "javascriptreact", "lua", "markdown", "php", "python", "ruby", "rust", "swift", "toml", "text", "typescript", "typescriptreact", "zig" }
+  { "astro", "bash", "c", "cs", "cpp", "css", "dart", "elixir", "erlang", "gitcommit", "go", "haskell", "hcl", "html", "java", "javascript", "javascriptreact", "just", "tex", "lua", "markdown", "nix", "ocaml", "odin", "php", "text", "python", "r", "ruby", "rust", "svelte", "swift", "text", "toml", "typescript", "typescriptreact", "typst", "vhdl", "vue", "yaml", "zig" }
   ```
 - `root_markers` :
   ```lua
