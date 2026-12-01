@@ -50,10 +50,12 @@ end
 
 --- Appends `new_names` to `root_files` if `field` is found in any such file in any ancestor of `fname`.
 ---
---- NOTE: this does a "breadth-first" search, so is broken for multi-project workspaces:
+--- NOTE: search the result with `vim.fs.root()`, which checks all ancestors for each marker before
+--- the next one, as `root_markers` does. `vim.fs.find()` stops at the nearest directory with any of
+--- the markers ("breadth-first"), which is broken for multi-project workspaces:
 --- https://github.com/neovim/nvim-lspconfig/issues/3818#issuecomment-2848836794
 ---
---- @param root_files string[] List of root-marker files to append to.
+--- @param root_files (string|string[])[] List of root markers to append to. Its entries are kept as they are, so a nested list keeps its equal priority in `vim.fs.root()` (Nvim 0.11.3+).
 --- @param new_names string[] Potential root-marker filenames (e.g. `{ 'package.json', 'package.json5' }`) to inspect for the given `field`.
 --- @param field string | string[] Field(s) to search for in the given `new_names` files.
 --- @param fname string Full path of the current buffer name to start searching upwards from.

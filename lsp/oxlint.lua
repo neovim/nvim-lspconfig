@@ -63,8 +63,10 @@ return {
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
 
+    local config_files = { '.oxlintrc.json', '.oxlintrc.jsonc', 'oxlint.config.ts' }
+    -- The config files have equal priority, above package.json and vite.config.ts.
     local root_markers = util.insert_package_json(
-      { '.oxlintrc.json', '.oxlintrc.jsonc', 'oxlint.config.ts' },
+      vim.fn.has('nvim-0.11.3') == 1 and { config_files } or config_files,
       { 'oxlint', 'vite%-plus' },
       fname
     )
@@ -76,7 +78,8 @@ return {
       fname,
       'all'
     )
-    on_dir(vim.fs.dirname(vim.fs.find(root_markers, { path = fname, upward = true })[1]))
+    -- Search each marker in all parent directories before the next marker, as `root_markers` does.
+    on_dir(vim.fs.root(fname, root_markers))
   end,
   on_attach = function(client, bufnr)
     vim.api.nvim_buf_create_user_command(bufnr, 'LspOxlintFixAll', function()
