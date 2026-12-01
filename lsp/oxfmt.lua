@@ -51,9 +51,13 @@ return {
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
 
-    -- Oxfmt resolves configuration by walking upward and using the nearest config file
-    -- to the file being processed. We therefore compute the root directory by locating
-    -- the closest `.oxfmtrc.json` / `.oxfmtrc.jsonc` / `oxfmt.config.ts` (or `package.json` fallback) above the buffer.
+    local lock_files = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock', 'deno.lock' }
+    -- The lock files have equal priority, above `.git`.
+    local workspace_markers = vim.fn.has('nvim-0.11.3') == 1 and { lock_files, { '.git' } }
+      or vim.list_extend(lock_files, { '.git' })
+
+    -- The buffer uses Oxfmt if a `.oxfmtrc.json` / `.oxfmtrc.jsonc` / `oxfmt.config.ts`
+    -- (or `package.json` / `vite.config.ts` fallback) exists above it.
     local config_files = { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts' }
     -- The config files have equal priority, above package.json and vite.config.ts.
     local root_markers = util.insert_package_json(
@@ -76,6 +80,9 @@ return {
       return
     end
 
-    on_dir(root)
+    -- Oxfmt resolves configuration by walking upward and using the nearest config file to the
+    -- file being processed, so one server formats every package of a monorepo. Start it from the
+    -- workspace root to avoid spawning one server per package.
+    on_dir(vim.fs.root(root, workspace_markers) or root)
   end,
 }
