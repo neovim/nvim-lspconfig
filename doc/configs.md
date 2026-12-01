@@ -3464,6 +3464,7 @@ Default config:
 - `cmd_env` :
   ```lua
   {
+    DBT_INVOCATION_ENV = "lsp",
     DBT_LSP_USE_TARGET_LSP = "1"
   }
   ```
