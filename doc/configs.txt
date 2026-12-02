@@ -8650,7 +8650,7 @@ Snippet to enable the language server: >lua
 
 Default config:
 - cmd: >lua
-  { "roc_language_server" }
+  { "roc", "experimental-lsp" }
 - filetypes: >lua
   { "roc" }
 - root_markers: >lua

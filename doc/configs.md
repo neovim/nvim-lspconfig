@@ -11650,7 +11650,7 @@ vim.lsp.enable('roc_ls')
 Default config:
 - `cmd` :
   ```lua
-  { "roc_language_server" }
+  { "roc", "experimental-lsp" }
   ```
 - `filetypes` :
   ```lua
