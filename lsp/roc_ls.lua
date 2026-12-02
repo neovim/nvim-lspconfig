@@ -7,7 +7,7 @@
 
 ---@type vim.lsp.Config
 return {
-  cmd = { 'roc_language_server' },
+  cmd = { 'roc', 'experimental-lsp' },
   filetypes = { 'roc' },
   root_markers = { '.git' },
 }
