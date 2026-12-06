@@ -313,12 +313,7 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = {
-    'npx',
-    '--@gitlab-org:registry=https://gitlab.com/api/v4/packages/npm/',
-    '@gitlab-org/gitlab-lsp',
-    '--stdio',
-  },
+  cmd = { 'gitlab-lsp', '--stdio' },
   root_markers = { '.git' },
   filetypes = {
     'ruby',
