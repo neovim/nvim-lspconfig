@@ -176,6 +176,65 @@ COMPLETION SUPPORT                                        *lspconfig-completion*
 See |lsp-completion|.
 
 ==============================================================================
+LANGUAGE-SPECIFIC PLUGINS                                  *lspconfig-plugins*
+
+Some servers extend LSP with non-standard ("off-spec") features, which need
+extra client-side code. Language-specific plugins provide that, and can be
+installed alongside nvim-lspconfig. Some of them start the server themselves;
+check their docs to avoid also enabling the same config via
+`vim.lsp.enable()`. Examples, by config name:
+
+- angularls: https://github.com/joeveiga/ng.nvim
+- clangd: https://github.com/dchinmay2/clangd_extensions.nvim
+- csharp_ls: https://github.com/Decodetalkers/csharpls-extended-lsp.nvim
+- dartls: https://github.com/nvim-flutter/flutter-tools.nvim
+- denols: https://github.com/sigmaSd/deno-nvim
+- fsautocomplete: https://github.com/ionide/Ionide-vim
+- hls: https://github.com/mrcjkb/haskell-tools.nvim
+- jdtls: https://github.com/mfussenegger/nvim-jdtls
+- jsonls: https://github.com/b0o/SchemaStore.nvim
+- leanls: https://github.com/Julian/lean.nvim
+- ltex: https://github.com/barreiroleo/ltex_extra.nvim
+- lua_ls: https://github.com/folke/lazydev.nvim
+- luau_lsp: https://github.com/lopi-py/luau-lsp.nvim
+- metals: https://github.com/scalameta/nvim-metals
+- omnisharp: https://github.com/Hoffs/omnisharp-extended-lsp.nvim
+- omnisharp: https://github.com/Domeee/com.cloudedmountain.ide.neovim
+- rust_analyzer: https://github.com/mrcjkb/rustaceanvim
+- rust_analyzer: https://github.com/vxpm/ferris.nvim
+- rust_analyzer: https://github.com/saecki/crates.nvim
+- ts_ls: https://github.com/pmizio/typescript-tools.nvim
+
+==============================================================================
+RUNNING SERVERS IN CONTAINERS                           *lspconfig-containers*
+
+A server can run inside a container (Docker, Podman, …) if `cmd` starts it
+there and talks to it over stdin/stdout (the `-i` flag). Mount the project at
+the same path inside the container, so the file paths reported by the server
+match the ones in Nvim. Example: >lua
+
+    vim.lsp.config('pylsp', {
+      cmd = {
+        'docker', 'run', '-i', '--rm',
+        '-v', '/path/to/project:/path/to/project',
+        'my_image:my_tag', 'pylsp',
+      },
+      before_init = function(params)
+        params.processId = vim.NIL
+      end,
+    })
+<
+To use an already running container, use `docker exec -i <container> …`
+instead of `docker run`.
+
+The `before_init` above is needed for servers based on
+`vscode-languageserver-node`: they exit when they cannot find the client
+process ID, which is not visible inside the container. Sending a null
+`processId` avoids that. Alternatively, the `--pid=host` flag of
+`docker run`/`podman run` shares the host process IDs with the container, but
+this weakens the container isolation.
+
+==============================================================================
 Migrate to vim.lsp.config                                *lspconfig-nvim-0.11*
 
 The "framework" part of nvim-lspconfig is DEPRECATED. The "configs" are NOT
