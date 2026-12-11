@@ -2,7 +2,7 @@
 
 --- @class _.lspconfig.settings.scilab_ls
 --- Port to bind the LSP listener to.
---- Leave nil to use a random port in the 5xxxx range.
+--- Leave nil to use a random free port.
 --- @field port integer?
 --- Settings for scilab launch.
 --- @field launch_scilab _.lspconfig.settings.scilab_ls.LaunchScilab?
