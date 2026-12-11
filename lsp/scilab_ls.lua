@@ -21,8 +21,7 @@
 --- ```
 ---
 --- None of the described parameters are mandatory.
---- Default behaviour is to launch a new Scilab instance on a random
---- port from the 5xxxx range.
+--- Default behaviour is to launch a new Scilab instance on a free port.
 
 --- @param port integer
 --- @param launch _.lspconfig.settings.scilab_ls.LaunchScilab
@@ -59,9 +58,18 @@ local function launch_scilab(port, launch)
   end
 end
 
+--- @return integer port A free port
+local function free_port()
+  local srv = vim.uv.new_tcp()
+  assert(srv)
+  srv:bind('127.0.0.1', 0)
+  local port = srv:getsockname().port
+  srv:close()
+  return port
+end
+
 local function cmd(dispatchers)
   local settings = vim.tbl_deep_extend('force', {
-    port = math.random(50000, 59999),
     launch_scilab = {
       enable = true,
       command = { 'scilab-cli' },
@@ -69,6 +77,10 @@ local function cmd(dispatchers)
       after_banner_wait = 100,
     },
   }, vim.lsp.config.scilab_ls) --[[@as _.lspconfig.settings.scilab_ls]]
+
+  if settings.port == nil then
+    settings.port = free_port()
+  end
 
   if settings.launch_scilab.enable then
     launch_scilab(settings.port, settings.launch_scilab)
