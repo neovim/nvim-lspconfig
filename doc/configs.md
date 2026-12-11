@@ -2776,11 +2776,11 @@ Default config:
   {
     editorInfo = {
       name = "Neovim",
-      version = "0.13.0"
+      version = "0.14.0"
     },
     editorPluginInfo = {
       name = "Neovim",
-      version = "0.13.0"
+      version = "0.14.0"
     }
   }
   ```
@@ -5609,20 +5609,20 @@ Default config:
   {
     editorInfo = {
       name = "Neovim",
-      version = "0.13.0"
+      version = "0.14.0"
     },
     editorPluginInfo = {
       name = "Neovim LSP",
-      version = "0.13.0"
+      version = "0.14.0"
     },
     extension = {
       name = "Neovim LSP Client",
-      version = "0.13.0"
+      version = "0.14.0"
     },
     ide = {
       name = "Neovim",
       vendor = "Neovim",
-      version = "0.13.0"
+      version = "0.14.0"
     }
   }
   ```
@@ -6549,6 +6549,17 @@ vim.lsp.config('hls', {
 })
 ```
 
+If you want to override the default formatters provided by HLS, you can do so like so:
+```lua
+ settings = {
+   haskell = {
+     formattingProvider = 'ormolu',
+     cabalFormattingProvider = 'cabal-gild',
+   },
+ },
+```
+See: https://haskell-language-server.readthedocs.io/en/stable/features.html#formatting
+
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('hls')
@@ -6563,16 +6574,7 @@ Default config:
   ```lua
   { "haskell", "lhaskell" }
   ```
-- `root_dir`: [../lsp/hls.lua:18](../lsp/hls.lua#L18)
-- `settings` :
-  ```lua
-  {
-    haskell = {
-      cabalFormattingProvider = "cabal-fmt",
-      formattingProvider = "ormolu"
-    }
-  }
-  ```
+- `root_dir`: [../lsp/hls.lua:29](../lsp/hls.lua#L29)
 
 ---
 
@@ -12785,7 +12787,7 @@ Default config:
     activateSnykIac = "true",
     activateSnykOpenSource = "true",
     integrationName = "Neovim",
-    integrationVersion = "0.13.0",
+    integrationVersion = "0.14.0",
     token = vim.NIL,
     trustedFolders = {}
   }
