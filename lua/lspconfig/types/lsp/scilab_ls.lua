@@ -1,0 +1,28 @@
+--- @meta
+
+--- @class _.lspconfig.settings.scilab_ls : vim.lsp.Config
+--- Port to bind the LSP listener to.
+--- Leave nil to use a random free port.
+--- @field port integer?
+--- Settings for scilab launch.
+--- @field launch_scilab _.lspconfig.settings.scilab_ls.LaunchScilab?
+
+--- @class _.lspconfig.settings.scilab_ls.LaunchScilab
+--- Launch the scilab executable or not. Defaults to true.
+--- @field enable boolean?
+--- Command to execute to start the lsp.
+--- Defaults to { "scilab-cli" }.
+---
+--- '-lsp' is appended afterwards with a selected port,
+--- and the banner print (suppressed by '-nb') is used to
+--- indicate server startup.
+---
+--- Therefore, command must not contain
+--- either '-lsp' or '-nb' in the argument list.
+--- @field command string[]?
+--- Scilab startup timeout.
+--- In milliseconds. Defaults to 5000.
+--- @field start_timeout integer?
+--- Additional time to wait after the startup banner is printed.
+--- In milliseconds. Defaults to 100.
+--- @field after_banner_wait integer? milliseconds
