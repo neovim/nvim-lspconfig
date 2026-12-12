@@ -68,7 +68,7 @@ local function free_port()
   return port
 end
 
-local function cmd(dispatchers)
+local function cmd(dispatchers, config)
   local settings = vim.tbl_deep_extend('force', {
     launch_scilab = {
       enable = true,
@@ -76,7 +76,7 @@ local function cmd(dispatchers)
       start_timeout = 5000,
       after_banner_wait = 100,
     },
-  }, vim.lsp.config.scilab_ls) --[[@as _.lspconfig.settings.scilab_ls]]
+  }, config) --[[@as _.lspconfig.settings.scilab_ls]]
 
   if settings.port == nil then
     settings.port = free_port()
