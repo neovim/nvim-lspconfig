@@ -1,6 +1,6 @@
 --- @meta
 
---- @class _.lspconfig.settings.scilab_ls
+--- @class _.lspconfig.settings.scilab_ls : vim.lsp.Config
 --- Port to bind the LSP listener to.
 --- Leave nil to use a random free port.
 --- @field port integer?
