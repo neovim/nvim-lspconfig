@@ -38,7 +38,6 @@ return {
     'ocaml',
     'odin',
     'php',
-    'text',
     'python',
     'r',
     'ruby',
