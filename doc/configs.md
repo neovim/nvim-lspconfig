@@ -2649,7 +2649,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "astro", "bash", "c", "cs", "cpp", "css", "dart", "elixir", "erlang", "gitcommit", "go", "haskell", "hcl", "html", "java", "javascript", "javascriptreact", "just", "tex", "lua", "markdown", "nix", "ocaml", "odin", "php", "text", "python", "r", "ruby", "rust", "svelte", "swift", "text", "toml", "typescript", "typescriptreact", "typst", "vhdl", "vue", "yaml", "zig" }
+  { "astro", "bash", "c", "cs", "cpp", "css", "dart", "elixir", "erlang", "gitcommit", "go", "haskell", "hcl", "html", "java", "javascript", "javascriptreact", "just", "tex", "lua", "markdown", "nix", "ocaml", "odin", "php", "python", "r", "ruby", "rust", "svelte", "swift", "text", "toml", "typescript", "typescriptreact", "typst", "vhdl", "vue", "yaml", "zig" }
   ```
 - `root_markers` :
   ```lua
@@ -2934,7 +2934,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { ".git", "cspell.json", ".cspell.json", "cspell.json", ".cSpell.json", "cSpell.json", "cspell.config.js", "cspell.config.cjs", "cspell.config.json", "cspell.config.yaml", "cspell.config.yml", "cspell.yaml", "cspell.yml" }
+  { ".git", "cspell.json", ".cspell.json", ".cSpell.json", "cSpell.json", "cspell.config.js", "cspell.config.cjs", "cspell.config.json", "cspell.config.yaml", "cspell.config.yml", "cspell.yaml", "cspell.yml" }
   ```
 
 ---
