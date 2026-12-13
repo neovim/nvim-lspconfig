@@ -10,7 +10,6 @@ return {
     '.git',
     'cspell.json',
     '.cspell.json',
-    'cspell.json',
     '.cSpell.json',
     'cSpell.json',
     'cspell.config.js',
