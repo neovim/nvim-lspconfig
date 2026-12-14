@@ -9156,7 +9156,6 @@ Configure with `port` and `launch_scilab` parameters >lua
     launch_scilab = {
       enable = true,
       command = { "scilab-cli" },
-      start_timeout = 5000,
       after_banner_wait = 100
     }
   })
@@ -9169,7 +9168,7 @@ Snippet to enable the language server: >lua
 
 
 Default config:
-- cmd (use "gF" to view): ../lsp/scilab_ls.lua:93
+- cmd (use "gF" to view): ../lsp/scilab_ls.lua:91
 - filetypes: >lua
   { "scilab" }
 - root_markers: >lua

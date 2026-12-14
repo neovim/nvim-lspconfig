@@ -12295,7 +12295,6 @@ vim.lsp.config("scilab_ls", {
   launch_scilab = {
     enable = true,
     command = { "scilab-cli" },
-    start_timeout = 5000,
     after_banner_wait = 100
   }
 })
@@ -12310,7 +12309,7 @@ vim.lsp.enable('scilab_ls')
 ```
 
 Default config:
-- `cmd`: [../lsp/scilab_ls.lua:93](../lsp/scilab_ls.lua#L93)
+- `cmd`: [../lsp/scilab_ls.lua:91](../lsp/scilab_ls.lua#L91)
 - `filetypes` :
   ```lua
   { "scilab" }
