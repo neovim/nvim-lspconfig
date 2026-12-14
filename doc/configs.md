@@ -14178,6 +14178,8 @@ Default config:
 
 https://taplo.tamasfe.dev/cli/usage/language-server.html
 
+WARNING: `taplo` is no longer maintained, consider setting up [tombi](#tombi) instead.
+
 Language server for Taplo, a TOML toolkit.
 
 `taplo-cli` can be installed via `cargo`:
@@ -14199,6 +14201,7 @@ Default config:
   ```lua
   { "toml" }
   ```
+- `on_init`: [../lsp/taplo.lua:15](../lsp/taplo.lua#L15)
 - `root_markers` :
   ```lua
   { ".taplo.toml", "taplo.toml", ".git" }
