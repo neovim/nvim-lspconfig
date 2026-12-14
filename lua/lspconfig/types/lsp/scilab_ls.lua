@@ -20,9 +20,6 @@
 --- Therefore, command must not contain
 --- either '-lsp' or '-nb' in the argument list.
 --- @field command string[]?
---- Scilab startup timeout.
---- In milliseconds. Defaults to 5000.
---- @field start_timeout integer?
 --- Additional time to wait after the startup banner is printed.
 --- In milliseconds. Defaults to 100.
 --- @field after_banner_wait integer? milliseconds
