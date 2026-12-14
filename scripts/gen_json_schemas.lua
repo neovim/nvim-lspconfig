@@ -35,6 +35,7 @@ local index = {
   lua_ls = 'https://raw.githubusercontent.com/LuaLS/vscode-lua/master/package.json',
   luau_lsp = 'https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/editors/code/package.json',
   nickel_ls = 'https://raw.githubusercontent.com/nickel-lang/nickel/master/lsp/vscode-extension/package.json',
+  nib = 'https://raw.githubusercontent.com/manic-systems/nib/main/nib.schema.json',
   nil_ls = 'https://raw.githubusercontent.com/oxalica/nil/main/editors/coc-nil/package.json',
   nixd = 'https://raw.githubusercontent.com/nix-community/nixd/main/nixd/docs/nixd-schema.json',
   ols = 'https://raw.githubusercontent.com/DanielGavin/ols/master/misc/ols.schema.json',
@@ -139,6 +140,9 @@ local overrides = {
   },
   emmylua_ls = {
     prefix = 'emmylua.',
+  },
+  nib = {
+    prefix = 'nib.configuration.',
   },
   nixd = {
     prefix = 'nixd.',
