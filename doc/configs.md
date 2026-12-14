@@ -313,6 +313,7 @@ Nvim by running `:help lspconfig-all`.
 - [rust_glancer](#rust_glancer)
 - [salt_ls](#salt_ls)
 - [scheme_langserver](#scheme_langserver)
+- [scilab_ls](#scilab_ls)
 - [scry](#scry)
 - [selene3p_ls](#selene3p_ls)
 - [serve_d](#serve_d)
@@ -12274,6 +12275,49 @@ Default config:
 - `root_markers` :
   ```lua
   { "Akku.manifest", ".git" }
+  ```
+
+---
+
+## scilab_ls
+
+https://gitlab.com/scilab/scilab
+
+Integrated LSP server of Scilab, a FOSS software for numerical computation
+
+Connects to a running LSP on a specified port or
+launches a new scilab instance with a language server enabled.
+
+Configure with `port` and `launch_scilab` parameters:
+```lua
+vim.lsp.config("scilab_ls", {
+  port = 50000,
+  launch_scilab = {
+    enable = true,
+    command = { "scilab-cli" },
+    start_timeout = 5000,
+    after_banner_wait = 100
+  }
+})
+```
+
+None of the described parameters are mandatory.
+Default behaviour is to launch a new Scilab instance on a free port.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('scilab_ls')
+```
+
+Default config:
+- `cmd`: [../lsp/scilab_ls.lua:93](../lsp/scilab_ls.lua#L93)
+- `filetypes` :
+  ```lua
+  { "scilab" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
   ```
 
 ---
