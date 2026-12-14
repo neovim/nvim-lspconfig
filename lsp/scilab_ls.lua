@@ -14,7 +14,6 @@
 ---   launch_scilab = {
 ---     enable = true,
 ---     command = { "scilab-cli" },
----     start_timeout = 5000,
 ---     after_banner_wait = 100
 ---   }
 --- })
@@ -46,7 +45,7 @@ local function launch_scilab(port, launch)
     end,
   })
 
-  vim.wait(launch.start_timeout, function()
+  vim.wait(20000, function()
     -- give scilab some time to start
     return printed_logo or obj:is_closing()
   end)
@@ -73,7 +72,6 @@ local function cmd(dispatchers, config)
     launch_scilab = {
       enable = true,
       command = { 'scilab-cli' },
-      start_timeout = 5000,
       after_banner_wait = 100,
     },
   }, config) --[[@as _.lspconfig.settings.scilab_ls]]
