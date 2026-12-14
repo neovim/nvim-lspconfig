@@ -386,6 +386,7 @@ Nvim by running `:help lspconfig-all`.
 - [tsc](#tsc)
 - [tsgo](#tsgo)
 - [tsp_server](#tsp_server)
+- [tsrs](#tsrs)
 - [ttags](#ttags)
 - [turbo_ls](#turbo_ls)
 - [turtle_ls](#turtle_ls)
@@ -15171,6 +15172,58 @@ Default config:
 - `root_markers` :
   ```lua
   { "tspconfig.yaml", ".git" }
+  ```
+
+---
+
+## tsrs
+
+https://github.com/oxc-project/tsrs
+
+`tsrs` is a Rust port of the TypeScript 7 compiler and language server (`tsgo`).
+
+`tsrs` can be installed via npm `npm install tsrs`, or built from source with
+`cargo build --release -p tsrs_cli`.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('tsrs')
+```
+
+Default config:
+- `cmd`: [../lsp/tsrs.lua:11](../lsp/tsrs.lua#L11)
+- `filetypes` :
+  ```lua
+  { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+  ```
+- `root_dir`: [../lsp/tsrs.lua:11](../lsp/tsrs.lua#L11)
+- `settings` :
+  ```lua
+  {
+    typescript = {
+      inlayHints = {
+        enumMemberValues = {
+          enabled = true
+        },
+        functionLikeReturnTypes = {
+          enabled = true
+        },
+        parameterNames = {
+          enabled = "literals",
+          suppressWhenArgumentMatchesName = true
+        },
+        parameterTypes = {
+          enabled = true
+        },
+        propertyDeclarationTypes = {
+          enabled = true
+        },
+        variableTypes = {
+          enabled = true
+        }
+      }
+    }
+  }
   ```
 
 ---

@@ -11408,6 +11408,53 @@ Default config:
 <
 
 ------------------------------------------------------------------------------
+tsrs
+
+https://github.com/oxc-project/tsrs
+
+`tsrs` is a Rust port of the TypeScript 7 compiler and language server (`tsgo`).
+
+`tsrs` can be installed via npm `npm install tsrs`, or built from source with
+`cargo build --release -p tsrs_cli`.
+
+Snippet to enable the language server: >lua
+  vim.lsp.enable('tsrs')
+
+
+Default config:
+- cmd (use "gF" to view): ../lsp/tsrs.lua:11
+- filetypes: >lua
+  { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+- root_dir (use "gF" to view): ../lsp/tsrs.lua:11
+- settings: >lua
+  {
+    typescript = {
+      inlayHints = {
+        enumMemberValues = {
+          enabled = true
+        },
+        functionLikeReturnTypes = {
+          enabled = true
+        },
+        parameterNames = {
+          enabled = "literals",
+          suppressWhenArgumentMatchesName = true
+        },
+        parameterTypes = {
+          enabled = true
+        },
+        propertyDeclarationTypes = {
+          enabled = true
+        },
+        variableTypes = {
+          enabled = true
+        }
+      }
+    }
+  }
+<
+
+------------------------------------------------------------------------------
 ttags
 
 https://github.com/npezza93/ttags
