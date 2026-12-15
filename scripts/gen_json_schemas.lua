@@ -9,6 +9,7 @@ local index = {
   bashls = 'https://raw.githubusercontent.com/bash-lsp/bash-language-server/master/vscode-client/package.json',
   c3_lsp = 'https://raw.githubusercontent.com/pherrymason/c3-lsp/main/client/vscode/package.json',
   clangd = 'https://raw.githubusercontent.com/clangd/vscode-clangd/master/package.json',
+  cook = 'https://raw.githubusercontent.com/cooklang/cooklang-language-server/refs/heads/main/editors/vscode/package.json',
   cssls = 'https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json',
   dartls = 'https://raw.githubusercontent.com/Dart-Code/Dart-Code/master/package.json',
   denols = 'https://raw.githubusercontent.com/denoland/vscode_deno/main/package.json',
