@@ -1783,6 +1783,27 @@ Default config:
 <
 
 ------------------------------------------------------------------------------
+cook
+
+https://cooklang.org/cli/commands/lsp/
+
+ `cook lsp`, a language server for the cook recipe markup language
+@type vim.lsp.Config
+
+Snippet to enable the language server: >lua
+  vim.lsp.enable('cook')
+
+
+Default config:
+- cmd: >lua
+  { "cook", "lsp" }
+- filetypes: >lua
+  { "cook" }
+- root_markers: >lua
+  { ".git" }
+<
+
+------------------------------------------------------------------------------
 copilot
 
 https://www.npmjs.com/package/@github/copilot-language-server

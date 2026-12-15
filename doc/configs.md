@@ -62,6 +62,7 @@ Nvim by running `:help lspconfig-all`.
 - [codebook](#codebook)
 - [coffeesense](#coffeesense)
 - [contextive](#contextive)
+- [cook](#cook)
 - [copilot](#copilot)
 - [coq_lsp](#coq_lsp)
 - [cqlls](#cqlls)
@@ -2716,6 +2717,34 @@ Default config:
 - `root_markers` :
   ```lua
   { ".contextive", ".git" }
+  ```
+
+---
+
+## cook
+
+https://cooklang.org/cli/commands/lsp/
+
+ `cook lsp`, a language server for the cook recipe markup language
+@type vim.lsp.Config
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('cook')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "cook", "lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "cook" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
   ```
 
 ---
