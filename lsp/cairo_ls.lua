@@ -1,6 +1,6 @@
 ---@brief
 ---
---- [Cairo Language Server](https://github.com/starkware-libs/cairo/tree/main/crates/cairo-lang-language-server)
+--- [Cairo Language Server](https://github.com/software-mansion/cairols)
 ---
 --- First, install Cairo following [this tutorial](https://book.cairo-lang.org/ch01-01-installation.html)
 ---
