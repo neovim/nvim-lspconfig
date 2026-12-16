@@ -2,7 +2,7 @@
 ---
 --- https://github.com/dotnet/roslyn
 --
--- The server can be installed as a dotnet tool (see https://github.com/dotnet/roslyn/blob/main/src/LanguageServer/Microsoft.CodeAnalysis.LanguageServer/README.md).
+-- The server can be installed as a dotnet tool (see https://github.com/dotnet/roslyn/blob/main/src/LanguageServer/roslyn-language-server/README.md).
 -- This command will install the server in ~/.dotnet/tools:
 -- ```bash
 -- dotnet tool install --global roslyn-language-server --prerelease
