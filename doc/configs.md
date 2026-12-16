@@ -2228,7 +2228,7 @@ Default config:
 
 ## cairo_ls
 
-[Cairo Language Server](https://github.com/starkware-libs/cairo/tree/main/crates/cairo-lang-language-server)
+[Cairo Language Server](https://github.com/software-mansion/cairols)
 
 First, install Cairo following [this tutorial](https://book.cairo-lang.org/ch01-01-installation.html)
 
@@ -11730,7 +11730,7 @@ Default config:
 
 https://github.com/dotnet/roslyn
 
-The server can be installed as a dotnet tool (see https://github.com/dotnet/roslyn/blob/main/src/LanguageServer/Microsoft.CodeAnalysis.LanguageServer/README.md).
+The server can be installed as a dotnet tool (see https://github.com/dotnet/roslyn/blob/main/src/LanguageServer/roslyn-language-server/README.md).
 This command will install the server in ~/.dotnet/tools:
 ```bash
 dotnet tool install --global roslyn-language-server --prerelease
@@ -13081,7 +13081,7 @@ Default config:
 
 ## solidity_ls_nomicfoundation
 
-https://github.com/NomicFoundation/hardhat-vscode/blob/development/server/README.md
+https://github.com/NomicFoundation/hardhat-vscode/blob/main/server/README.md
 
 `nomicfoundation-solidity-language-server` can be installed via `npm`:
 
@@ -15882,7 +15882,7 @@ A linter and formatter for verilog and SystemVerilog files.
 Release binaries can be downloaded from [here](https://github.com/chipsalliance/verible/releases)
 and placed in a directory on PATH.
 
-See https://github.com/chipsalliance/verible/tree/master/verilog/tools/ls/README.md for options.
+See https://github.com/chipsalliance/verible/tree/master/verible/verilog/tools/ls/README.md for options.
 
 Snippet to enable the language server:
 ```lua
