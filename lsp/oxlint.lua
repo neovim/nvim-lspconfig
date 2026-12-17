@@ -63,6 +63,11 @@ return {
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
 
+    local lock_files = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock', 'deno.lock' }
+    -- The lock files have equal priority, above `.git`.
+    local workspace_markers = vim.fn.has('nvim-0.11.3') == 1 and { lock_files, { '.git' } }
+      or vim.list_extend(lock_files, { '.git' })
+
     local config_files = { '.oxlintrc.json', '.oxlintrc.jsonc', 'oxlint.config.ts' }
     -- The config files have equal priority, above package.json and vite.config.ts.
     local root_markers = util.insert_package_json(
@@ -79,7 +84,10 @@ return {
       'all'
     )
     -- Search each marker in all parent directories before the next marker, as `root_markers` does.
-    on_dir(vim.fs.root(fname, root_markers))
+    local root = vim.fs.root(fname, root_markers)
+    -- One server lints every package of a monorepo and resolves nested config files itself, so
+    -- start it from the workspace root to avoid spawning one server per package.
+    on_dir(root and (vim.fs.root(root, workspace_markers) or root))
   end,
   on_attach = function(client, bufnr)
     vim.api.nvim_buf_create_user_command(bufnr, 'LspOxlintFixAll', function()
