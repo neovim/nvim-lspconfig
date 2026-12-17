@@ -59,7 +59,9 @@ local function default_sysroot_src()
     local cwd = vim.fn.getcwd()
     if sysroot_cache[cwd] == nil then
       local ok, result = pcall(function()
-        return vim.system({ 'rustc', '--print', 'sysroot' }, { text = true }):wait()
+        return vim
+          .system({ 'rustc', '--print', 'sysroot' }, { text = true, env = { RUSTUP_AUTO_INSTALL = '0' } })
+          :wait()
       end)
       sysroot_cache[cwd] = ok and result.code == 0 and result.stdout and vim.trim(result.stdout) or false
     end
@@ -132,7 +134,7 @@ return {
       cargo_crate_dir .. '/Cargo.toml',
     }
 
-    vim.system(cmd, { text = true }, function(output)
+    vim.system(cmd, { text = true, env = { RUSTUP_AUTO_INSTALL = '0' } }, function(output)
       if output.code == 0 then
         if output.stdout then
           local result = vim.json.decode(output.stdout)
