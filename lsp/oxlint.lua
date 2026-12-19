@@ -63,7 +63,7 @@ return {
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
 
-    local config_files = { '.oxlintrc.json', '.oxlintrc.jsonc', 'oxlint.config.ts' }
+    local config_files = { '.oxlintrc.json', '.oxlintrc.jsonc', 'oxlint.config.ts', 'oxlint.config.mts' }
     -- The config files have equal priority, above package.json and vite.config.ts.
     local root_markers = util.insert_package_json(
       vim.fn.has('nvim-0.11.3') == 1 and { config_files } or config_files,
