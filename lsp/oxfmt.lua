@@ -53,8 +53,8 @@ return {
 
     -- Oxfmt resolves configuration by walking upward and using the nearest config file
     -- to the file being processed. We therefore compute the root directory by locating
-    -- the closest `.oxfmtrc.json` / `.oxfmtrc.jsonc` / `oxfmt.config.ts` (or `package.json` fallback) above the buffer.
-    local config_files = { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts' }
+    -- the closest `.oxfmtrc.json` / `.oxfmtrc.jsonc` / `oxfmt.config.ts` / `oxfmt.config.mts` (or `package.json` fallback) above the buffer.
+    local config_files = { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts', 'oxfmt.config.mts' }
     -- The config files have equal priority, above package.json and vite.config.ts.
     local root_markers = util.insert_package_json(
       vim.fn.has('nvim-0.11.3') == 1 and { config_files } or config_files,
