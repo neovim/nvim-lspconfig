@@ -7,6 +7,6 @@
 ---@type vim.lsp.Config
 return {
   cmd = { 'stylua', '--lsp' },
-  filetypes = { 'lua' },
+  filetypes = { 'lua', 'luau' },
   root_markers = { '.stylua.toml', 'stylua.toml', '.editorconfig' },
 }
