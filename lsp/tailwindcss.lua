@@ -7,6 +7,18 @@
 ---
 --- To manually set the config file or CSS entry-point, see:
 --- https://github.com/tailwindlabs/tailwindcss-intellisense#tailwindcssexperimentalconfigfile
+---
+--- The server starts only in projects that look like Tailwind projects (a `tailwind.config.*`
+--- or `postcss.config.*` file, or `tailwind` in `package.json`, `mix.lock` or `Gemfile.lock`).
+--- For projects that use Tailwind without any of these (e.g. the CDN or the standalone CLI),
+--- use the git root instead:
+--- ```lua
+--- vim.lsp.config('tailwindcss', {
+---   root_dir = function(bufnr, on_dir)
+---     on_dir(vim.fs.root(bufnr, '.git'))
+---   end,
+--- })
+--- ```
 
 local util = require('lspconfig.util')
 
@@ -139,8 +151,6 @@ return {
       'theme/static_src/tailwind.config.mjs',
       'theme/static_src/tailwind.config.ts',
       'theme/static_src/postcss.config.js',
-      -- Fallback for tailwind v4, where tailwind.config.* is not required anymore
-      '.git',
     }
     local fname = vim.api.nvim_buf_get_name(bufnr)
     root_files = util.insert_package_json(root_files, 'tailwindcss', fname)
