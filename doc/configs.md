@@ -13440,7 +13440,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { ".sqruff", ".git" }
+  { ".sqruff", ".sqruff.ini", "sqruff.toml", ".git" }
   ```
 
 ---

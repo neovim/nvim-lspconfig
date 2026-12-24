@@ -10028,7 +10028,7 @@ Default config:
 - filetypes: >lua
   { "sql" }
 - root_markers: >lua
-  { ".sqruff", ".git" }
+  { ".sqruff", ".sqruff.ini", "sqruff.toml", ".git" }
 <
 
 ------------------------------------------------------------------------------
