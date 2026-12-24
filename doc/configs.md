@@ -1869,7 +1869,7 @@ Default config:
 - `cmd`: [../lsp/biome.lua:17](../lsp/biome.lua#L17)
 - `filetypes` :
   ```lua
-  { "astro", "css", "graphql", "html", "javascript", "javascriptreact", "json", "jsonc", "markdown", "svelte", "typescript", "typescriptreact", "vue", "yaml" }
+  { "astro", "css", "graphql", "html", "javascript", "javascriptreact", "json", "jsonc", "markdown", "scss", "svelte", "typescript", "typescriptreact", "vue", "yaml" }
   ```
 - `root_dir`: [../lsp/biome.lua:17](../lsp/biome.lua#L17)
 - `workspace_required` : `true`
