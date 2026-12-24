@@ -9,5 +9,5 @@
 return {
   cmd = { 'sqruff', 'lsp' },
   filetypes = { 'sql' },
-  root_markers = { '.sqruff', '.git' },
+  root_markers = { '.sqruff', '.sqruff.ini', 'sqruff.toml', '.git' },
 }
