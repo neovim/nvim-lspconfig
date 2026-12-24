@@ -35,6 +35,7 @@ return {
     'json',
     'jsonc',
     'markdown',
+    'scss',
     'svelte',
     'typescript',
     'typescriptreact',
