@@ -3523,6 +3523,31 @@ Default config:
 <
 
 ------------------------------------------------------------------------------
+fid
+
+https://fid-lang.org
+
+Fid is a self-hosting systems programming language whose compiler writes
+executables directly, with no LLVM, assembler, or linker.
+https://github.com/pledgeandgrow/fid
+
+`fid lsp` is the language server (JSON-RPC over stdio). The `.fd` filetype
+is `fides` (see https://github.com/pledgeandgrow/fid/tree/main/editors/neovim).
+
+Snippet to enable the language server: >lua
+  vim.lsp.enable('fid')
+
+
+Default config:
+- cmd: >lua
+  { "fid", "lsp" }
+- filetypes: >lua
+  { "fides" }
+- root_markers: >lua
+  { "ark.toml", ".git" }
+<
+
+------------------------------------------------------------------------------
 fish_lsp
 
 https://github.com/ndonfris/fish-lsp

@@ -119,6 +119,7 @@ Nvim by running `:help lspconfig-all`.
 - [fallow](#fallow)
 - [fennel_language_server](#fennel_language_server)
 - [fennel_ls](#fennel_ls)
+- [fid](#fid)
 - [fish_lsp](#fish_lsp)
 - [flow](#flow)
 - [flux_lsp](#flux_lsp)
@@ -4966,6 +4967,38 @@ Default config:
 - `settings` :
   ```lua
   {}
+  ```
+
+---
+
+## fid
+
+https://fid-lang.org
+
+Fid is a self-hosting systems programming language whose compiler writes
+executables directly, with no LLVM, assembler, or linker.
+https://github.com/pledgeandgrow/fid
+
+`fid lsp` is the language server (JSON-RPC over stdio). The `.fd` filetype
+is `fides` (see https://github.com/pledgeandgrow/fid/tree/main/editors/neovim).
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('fid')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "fid", "lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "fides" }
+  ```
+- `root_markers` :
+  ```lua
+  { "ark.toml", ".git" }
   ```
 
 ---
