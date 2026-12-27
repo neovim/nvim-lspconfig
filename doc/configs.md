@@ -1966,10 +1966,19 @@ Default config:
   ```lua
   { "blood" }
   ```
+- `init_options` :
+  ```lua
+  {}
+  ```
 - `root_markers` :
   ```lua
   { "workspace.blood", "package.blood", ".git" }
   ```
+- `settings` :
+  ```lua
+  {}
+  ```
+- `workspace_required` : `false`
 
 ---
 
