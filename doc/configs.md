@@ -529,7 +529,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { "package.json", ".git" }
+  { "sfdx-project.json", "package.json", ".git" }
   ```
 
 ---
