@@ -37,6 +37,7 @@ Nvim by running `:help lspconfig-all`.
 - [beancount](#beancount)
 - [bicep](#bicep)
 - [biome](#biome)
+- [birdcc](#birdcc)
 - [bitbake_language_server](#bitbake_language_server)
 - [blueprint_ls](#blueprint_ls)
 - [bqls](#bqls)
@@ -1874,6 +1875,37 @@ Default config:
   ```
 - `root_dir`: [../lsp/biome.lua:17](../lsp/biome.lua#L17)
 - `workspace_required` : `true`
+
+---
+
+## birdcc
+
+https://github.com/bird-chinese-community/BIRD-LSP
+
+Language server for BIRD 2 and BIRD 3 routing configurations.
+Install with `npm install -g @birdcc/cli`.
+
+[BIRD.nvim](https://github.com/bird-chinese-community/BIRD.nvim) detects
+`bird.conf` and related files as `bird2`. For other paths use `:setfiletype bird2`.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('birdcc')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "birdcc", "lsp", "--stdio" }
+  ```
+- `filetypes` :
+  ```lua
+  { "bird2" }
+  ```
+- `root_markers` :
+  ```lua
+  { "bird.config.json", "birdcc.config.json", ".git" }
+  ```
 
 ---
 
