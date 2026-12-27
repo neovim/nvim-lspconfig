@@ -79,10 +79,16 @@ local eslint_config_files = {
 return {
   cmd = function(dispatchers, config)
     local cmd = 'vscode-eslint-language-server'
-    if (config or {}).root_dir then
-      local local_cmd = vim.fs.joinpath(config.root_dir, 'node_modules/.bin', cmd)
+    local root_dir = (config or {}).root_dir
+    if root_dir then
+      local local_cmd = vim.fs.joinpath(root_dir, 'node_modules/.bin', cmd)
       if vim.fn.executable(local_cmd) == 1 then
         cmd = local_cmd
+      end
+      if vim.uv.fs_stat(root_dir .. '/.pnp.cjs') or vim.uv.fs_stat(root_dir .. '/.pnp.js') then
+        -- Yarn2 (PnP): `yarn exec` sets the NODE_OPTIONS that load .pnp.cjs, so that node can resolve eslint.
+        -- It must run inside the project.
+        return vim.lsp.rpc.start({ 'yarn', 'exec', cmd, '--stdio' }, dispatchers, { cwd = config.cmd_cwd or root_dir })
       end
     end
     return vim.lsp.rpc.start({ cmd, '--stdio' }, dispatchers)
@@ -197,13 +203,6 @@ return {
         uri = vim.uri_from_fname(root_dir),
         name = vim.fn.fnamemodify(root_dir, ':t'),
       }
-
-      -- Support Yarn2 (PnP) projects
-      local pnp_cjs = root_dir .. '/.pnp.cjs'
-      local pnp_js = root_dir .. '/.pnp.js'
-      if type(config.cmd) == 'table' and (vim.uv.fs_stat(pnp_cjs) or vim.uv.fs_stat(pnp_js)) then
-        config.cmd = vim.list_extend({ 'yarn', 'exec' }, config.cmd --[[@as table]])
-      end
     end
   end,
   handlers = {
