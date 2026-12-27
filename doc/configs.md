@@ -13742,7 +13742,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "lua" }
+  { "lua", "luau" }
   ```
 - `root_markers` :
   ```lua

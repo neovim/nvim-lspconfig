@@ -10255,7 +10255,7 @@ Default config:
 - cmd: >lua
   { "stylua", "--lsp" }
 - filetypes: >lua
-  { "lua" }
+  { "lua", "luau" }
 - root_markers: >lua
   { ".stylua.toml", "stylua.toml", ".editorconfig" }
 <
