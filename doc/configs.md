@@ -39,6 +39,7 @@ Nvim by running `:help lspconfig-all`.
 - [biome](#biome)
 - [birdcc](#birdcc)
 - [bitbake_language_server](#bitbake_language_server)
+- [blood](#blood)
 - [blueprint_ls](#blueprint_ls)
 - [bqls](#bqls)
 - [bright_script](#bright_script)
@@ -1937,6 +1938,37 @@ Default config:
 - `root_markers` :
   ```lua
   { ".git" }
+  ```
+
+---
+
+## blood
+
+https://github.com/anomalyco/blood
+
+ `blood lsp` — language server shipped with the Blood compiler toolchain.
+ Read-only today: diagnostics, hover, definition, document/workspace
+ symbols, and folding ranges; no completion, rename, references, or
+ formatting.
+@type vim.lsp.Config
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('blood')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "blood", "lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "blood" }
+  ```
+- `root_markers` :
+  ```lua
+  { "workspace.blood", "package.blood", ".git" }
   ```
 
 ---
