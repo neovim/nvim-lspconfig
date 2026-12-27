@@ -16,5 +16,5 @@
 return {
   cmd = { 'agentscript-lsp', '--stdio' },
   filetypes = { 'agentscript' },
-  root_markers = { 'package.json', '.git' },
+  root_markers = { 'sfdx-project.json', 'package.json', '.git' },
 }
