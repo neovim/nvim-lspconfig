@@ -37,5 +37,19 @@ return {
     'rust',
   },
   workspace_required = true,
-  root_markers = { 'unocss.config.js', 'unocss.config.ts', 'uno.config.js', 'uno.config.ts' },
+  -- unconfig's default extensions: https://github.com/antfu-collective/unconfig
+  root_markers = {
+    'unocss.config.js',
+    'unocss.config.mjs',
+    'unocss.config.cjs',
+    'unocss.config.ts',
+    'unocss.config.mts',
+    'unocss.config.cts',
+    'uno.config.js',
+    'uno.config.mjs',
+    'uno.config.cjs',
+    'uno.config.ts',
+    'uno.config.mts',
+    'uno.config.cts',
+  },
 }
