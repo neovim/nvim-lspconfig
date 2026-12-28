@@ -15853,7 +15853,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { "unocss.config.js", "unocss.config.ts", "uno.config.js", "uno.config.ts" }
+  { "unocss.config.js", "unocss.config.mjs", "unocss.config.cjs", "unocss.config.ts", "unocss.config.mts", "unocss.config.cts", "uno.config.js", "uno.config.mjs", "uno.config.cjs", "uno.config.ts", "uno.config.mts", "uno.config.cts" }
   ```
 - `workspace_required` : `true`
 
