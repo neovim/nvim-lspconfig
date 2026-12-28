@@ -8,6 +8,7 @@ local index = {
   basedpyright = 'https://raw.githubusercontent.com/DetachHead/basedpyright/main/packages/vscode-pyright/package.json',
   bashls = 'https://raw.githubusercontent.com/bash-lsp/bash-language-server/master/vscode-client/package.json',
   c3_lsp = 'https://raw.githubusercontent.com/pherrymason/c3-lsp/main/client/vscode/package.json',
+  cinch = 'https://raw.githubusercontent.com/iand675/cinch/main/tooling/editors/vscode/package.json',
   clangd = 'https://raw.githubusercontent.com/clangd/vscode-clangd/master/package.json',
   cook = 'https://raw.githubusercontent.com/cooklang/cooklang-language-server/refs/heads/main/editors/vscode/package.json',
   cssls = 'https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json',
