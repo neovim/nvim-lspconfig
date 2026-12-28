@@ -53,6 +53,7 @@ Nvim by running `:help lspconfig-all`.
 - [cairo_ls](#cairo_ls)
 - [ccls](#ccls)
 - [cds_lsp](#cds_lsp)
+- [cinch](#cinch)
 - [cir_lsp_server](#cir_lsp_server)
 - [circom-lsp](#circom-lsp)
 - [clangd](#clangd)
@@ -2426,6 +2427,53 @@ Default config:
       validate = true
     }
   }
+  ```
+
+---
+
+## cinch
+
+https://cinch.systems/
+
+Cinch is a strict functional language with dependent and refinement types, row-typed effects,
+linear ownership, and native LLVM compilation without a garbage collector.
+
+https://github.com/iand675/cinch
+
+Cinch does not yet have a corresponding filetype built-in to Neovim.
+Add cinch as a recognized filetype by adding a vim.filetype.add declaration to your init.lua:
+
+```lua
+vim.filetype.add {
+  extension = {
+    cinch = "cinch",
+    core = function(_, bufnr)
+      local first = vim.api.nvim_buf_get_lines(bufnr, 0, 1, false)[1] or ''
+      if first:match('^core %d+%s*$') then
+        return 'cinch-core'
+      end
+    end,
+  }
+}
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('cinch')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "cinch", "lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "cinch", "cinch-core" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git", "package.toml", ".cinchlock" }
   ```
 
 ---
