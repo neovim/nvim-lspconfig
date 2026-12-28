@@ -1851,6 +1851,12 @@
 ---default = true
 ---```
 ---@field showDependenciesExplorer? boolean
+---Show a notification when a workspace uses a toolchain older than the minimum version supported by rust-analyzer.
+---
+---```lua
+---default = true
+---```
+---@field showOutdatedToolchainNotification? boolean
 ---Show error notifications when requests fail.
 ---
 ---```lua

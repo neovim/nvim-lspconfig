@@ -27,6 +27,8 @@
 ---@class _.lspconfig.settings.ada_ls.Ada.ProjectView
 ---Show all projects as a flat list instead of a hierarchy in the Project view.
 ---@field flatMode? boolean
+---Nest source directories within each project in the Files layout. This also applies in Flat Mode.
+---@field hierarchicalDirectories? boolean
 ---Choose the layout of the Project view.
 ---
 ---```lua
@@ -37,6 +39,12 @@
 ---@field showObjectDirectories? boolean
 ---Show Ada runtime sources in the Project view.
 ---@field showRuntimeFiles? boolean
+---Choose the sorting order for both Project view layouts. The hierarchy and semantic groups are preserved.
+---
+---```lua
+---default = "nameAscending"
+---```
+---@field sortOrder? "nameAscending"|"nameDescending"|"projectOrder"
 
 ---@class _.lspconfig.settings.ada_ls.Ada.RangeFormatting
 ---This setting controls whether formatting should only indents the selected lines without any formatting (`indentOnly`), format only the selected lines (`narrow`) or format the selected lines as well as any surrounding code required to produce a correct result (`full`).

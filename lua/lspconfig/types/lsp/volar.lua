@@ -96,6 +96,12 @@
 ---@field vBindShorthand? boolean
 
 ---@class _.lspconfig.settings.volar.Vue.Server
+---%configuration.server.excludeStyleLanguages%
+---
+---```lua
+---default = {}
+---```
+---@field excludeStyleLanguages? string[]
 ---%configuration.server.includeLanguages%
 ---
 ---```lua
@@ -150,6 +156,8 @@
 ---@field inlayHints? _.lspconfig.settings.volar.Vue.InlayHints
 ---@field server? _.lspconfig.settings.volar.Vue.Server
 ---@field suggest? _.lspconfig.settings.volar.Vue.Suggest
+---%configuration.syntaxHighlightingOnly%
+---@field syntaxHighlightingOnly? boolean
 ---@field trace? _.lspconfig.settings.volar.Vue.Trace
 ---@field welcome? _.lspconfig.settings.volar.Vue.Welcome
 

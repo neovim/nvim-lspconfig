@@ -243,6 +243,8 @@
 ---default = true
 ---```
 ---@field enableReferenceCodeLens? boolean
+---EXPERIMENTAL. Runs tests through the Microsoft.Testing.Platform server protocol for projects that set IsTestingPlatformApplication. Requires restart.
+---@field enableTestingPlatform? boolean
 ---Enables TouchBar integration of build/run/debug buttons
 ---
 ---```lua

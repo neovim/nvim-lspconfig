@@ -79,7 +79,7 @@
 ---default = "%m"
 ---```
 ---@field perlcriticMessageFormat? string
----Path to perl critic profile. Otherwise perlcritic itself will default to ~/.perlcriticrc. (no aliases, .bat files or ~/)
+---Path to perl critic profile. Otherwise checks $PERLCRITIC, .perlcriticrc in the current directory, then ~/.perlcriticrc. (no aliases, .bat files or ~/)
 ---
 ---```lua
 ---default = ""

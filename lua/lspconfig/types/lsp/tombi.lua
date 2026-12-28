@@ -314,6 +314,25 @@
 ---default = 1
 ---```
 ---@field ["group-blank-lines-limit"]? _.lspconfig.settings.tombi.defs.BlankLinesLimit
+---Indent multi-line basic strings using the configured indentation style
+---and width. The formatter adds line continuations to LF strings that
+---have no value-bearing leading whitespace. For other strings, it
+---indents existing continuation lines.
+---
+---```toml
+---# BEFORE
+---message = """
+---Hello, world!
+---
+---"""
+---
+---# AFTER (`indent-multiline-strings = true`)
+---message = """\
+---  Hello, world!\n\
+---  \n\
+---  """
+---```
+---@field ["indent-multiline-strings"]? boolean
 ---Whether to use spaces or tabs for indentation.
 ---
 ---- `space`: Use spaces for indentation.
@@ -544,6 +563,11 @@
 ---Whether to enable completion.
 ---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
 
+---@class _.lspconfig.settings.tombi.defs.LspCreateRemoteFile
+---Whether to create a new file when the destination is a remote URI (`http://`, `https://` or `tombi://`) without a local file.
+---If disabled, only destinations with a local file, including cached files, are returned.
+---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
+
 ---@class _.lspconfig.settings.tombi.defs.LspDiagnostic
 ---Whether to enable diagnostic.
 ---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
@@ -556,7 +580,12 @@
 ---Whether to enable formatting.
 ---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
 
+---@class _.lspconfig.settings.tombi.defs.LspGotoDeclaration
+---Whether to enable goto declaration.
+---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
+
 ---@class _.lspconfig.settings.tombi.defs.LspGotoDefinition
+---@field ["create-remote-file"]? _.lspconfig.settings.tombi.defs.LspCreateRemoteFile
 ---Whether to enable goto definition.
 ---@field enabled? _.lspconfig.settings.tombi.defs.BoolDefaultTrue
 
@@ -570,7 +599,7 @@
 ---@field diagnostic? _.lspconfig.settings.tombi.defs.LspDiagnostic
 ---@field ["document-link"]? _.lspconfig.settings.tombi.defs.LspDocumentLink
 ---@field formatting? _.lspconfig.settings.tombi.defs.LspFormatting
----@field ["goto-declaration"]? _.lspconfig.settings.tombi.defs.LspGotoDefinition
+---@field ["goto-declaration"]? _.lspconfig.settings.tombi.defs.LspGotoDeclaration
 ---@field ["goto-definition"]? _.lspconfig.settings.tombi.defs.LspGotoDefinition
 ---@field ["goto-type-definition"]? _.lspconfig.settings.tombi.defs.LspGotoDefinition
 ---@field hover? _.lspconfig.settings.tombi.defs.LspHover

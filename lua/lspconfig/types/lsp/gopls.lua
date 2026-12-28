@@ -697,6 +697,8 @@
 ---@field formatFlags? string[]
 ---Specifies the tool for formatting Go code. The default is `default`, which uses the language server `gopls` as formatting provider. To configure gopls's formatting, see the 'gopls.formatting' settings. When a specific tool (e.g., `gofmt`, `goimports`) is selected, the extension will run it instead.
 ---
+---Note: Formatting on save (`editor.formatOnSave`) and organizing or removing unused imports on save (`editor.codeActionsOnSave` with `source.organizeImports`) are enabled by default via `[go]` language-specific settings, which override global editor settings. To change them, open [Go on-save settings](command:workbench.action.openSettings?%5B%22%40lang%3Ago%20onSave%22%5D) (search `@lang:go onSave` in Settings) or see the [FAQ](https://github.com/golang/vscode-go/wiki/faq#how-can-i-stop-the-extension-from-formatting-files-or-modifying-imports-on-save).
+---
 ---```lua
 ---default = "default"
 ---```
@@ -4089,7 +4091,7 @@
 ---
 ---The omitzero analyzer identifies uses of the \`omitempty\` JSON struct tag on fields that are themselves structs. For struct-typed fields, the \`omitempty\` tag has no effect on the behavior of json.Marshal and json.Unmarshal. The analyzer offers two suggestions: either remove the tag, or replace it with \`omitzero\` (added in Go 1.24), which correctly omits the field if the struct value is zero.
 ---
----However, some other serialization packages (notably kubebuilder, see [https://book.kubebuilder.io/reference/markers.html](https://book.kubebuilder.io/reference/markers.html)) may have their own interpretation of the \`json:",omitzero"\` tag, so removing it may affect program behavior. For this reason, the omitzero modernizer will not make changes in any package that contains +kubebuilder annotations.
+---However, some other serialization packages (notably kubebuilder, see [https://book.kubebuilder.io/reference/markers.html](https://book.kubebuilder.io/reference/markers.html)) may have their own interpretation of the \`json:",omitzero"\` tag, so removing it may affect program behavior. For this reason, the omitzero modernizer will not make changes in any package that contains +kubebuilder annotations. Other packages, such as encoding/json/v2 and JSON schema generators, also read the \`omitempty\` tag, so omitzero is disabled by default in the \`go fix\` analyzer suite; see golang/go#83236.
 ---
 ---Replacing \`omitempty\` with \`omitzero\` is a change in behavior. The original code would always encode the struct field, whereas the modified code will omit it if it is a zero-value.
 ---
@@ -4913,6 +4915,8 @@
 ---
 ---The unusedfunc analyzer also reports unused types, vars, and constants. Enums--constants defined with iota--are ignored since even the unused values must remain present to preserve the logical ordering.
 ---
+---It also reports unexported fields of named struct types that are never referenced. Fields of anonymous struct types, embedded fields, and fields implicitly used by unkeyed struct literals such as T{1, 2} are not reported. Nor are fields whose names suggest padding, such as "pad" or "pad0".
+---
 ---
 ---```lua
 ---default = true
@@ -5414,7 +5418,8 @@
 ---(Advanced) diagnosticsDelay controls the amount of time that gopls waits
 ---after the most recent file modification before computing deep diagnostics.
 ---Simple diagnostics (parsing and type-checking) are always run immediately
----on recently modified packages.
+---on recently modified packages. When a file is opened (not modified),
+---this delay is capped at 30ms.
 ---
 ---This option must be set to a valid duration string, for example `"250ms"`.
 ---
@@ -5482,14 +5487,6 @@
 ---default = true
 ---```
 ---@field ["ui.documentation.linksInHover"]? false|true|"gopls"
----(Experimental) moveDeclaration enables producing Move Declaration codeactions. The implementation
----is unfinished so we use this setting to gate its use.
----
----@field ["ui.moveDeclaration"]? boolean
----(Experimental) moveType enables producing Move Type codeactions. The implementation
----is unfinished so we use this setting to gate its use.
----
----@field ["ui.moveType"]? boolean
 ---importShortcut specifies whether import statements should link to
 ---documentation or go to definitions.
 ---
@@ -5568,7 +5565,9 @@
 ---@field ["ui.semanticTokenTypes"]? table
 ---(Experimental) semanticTokens determines whether gopls will return a
 ---SemanticTokensProvider at initialization, or respond
----to requests for semantic tokens.
+---to requests for semantic tokens. This applies to Go files
+---and to template files whose extensions are configured by
+---templateExtensions.
 ---
 ---This setting being `false` won't necessary disable the client's calls
 ---for semantic tokens. If you want that, it would need to be configured in
@@ -5581,6 +5580,10 @@
 ---}
 ---```
 ---
+---
+---```lua
+---default = true
+---```
 ---@field ["ui.semanticTokens"]? boolean
 ---(For Debugging) verboseOutput enables additional debug logging.
 ---

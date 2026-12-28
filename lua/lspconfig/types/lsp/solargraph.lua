@@ -106,6 +106,8 @@
 ---default = "socket"
 ---```
 ---@field transport? "socket"|"stdio"|"external"
+---Trust workspace assets (e.g., local RuboCop configurations)
+---@field trustedWorkspace? boolean
 ---Use `bundle exec` to run solargraph. (If this is true, the solargraph.commandPath setting is ignored.)
 ---@field useBundler? boolean
 

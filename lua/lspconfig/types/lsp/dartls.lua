@@ -673,6 +673,16 @@
 ---default = {}
 ---```
 ---@field testAdditionalArgs? string[]
+---A map of implementation file patterns to one or more test file patterns (relative to the project root) used by the Go to Test/Implementation File commands. Supports an optional leading `**/` (matching zero or more parent directory segments), `${dir}` (relative directory path, collapsing any trailing `/` when empty), and `${name}` (base filename without `.dart`). Configuring this setting replaces the default mappings rather than merging with them. Entries are checked in order; the first matching existing file is opened, or the first candidate test file is offered to be created.
+---
+---```lua
+---default = {
+---  ["${dir}/${name}.dart"] = { "${dir}/${name}_test.dart" },
+---  ["**/lib/${dir}/${name}.dart"] = { "**/test/${dir}/${name}_test.dart" },
+---  ["**/lib/src/${dir}/${name}.dart"] = { "**/test/${dir}/${name}_test.dart" }
+---}
+---```
+---@field testFileMappings? table
 ---How to identify tests when running/debugging. `name` is compatible with older versions of `package:test` but cannot handle some complex/dynamic test names. `line` will prefer to run tests by their line numbers (when available) and fall back to `name` only if the line number is unavailable. `auto` will attempt to select the best mode automatically.
 ---
 ---```lua

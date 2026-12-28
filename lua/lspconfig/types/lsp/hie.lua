@@ -39,6 +39,18 @@
 ---default = true
 ---```
 ---@field symbolsOn? boolean
+---Enables cabal on file creation
+---
+---```lua
+---default = true
+---```
+---@field willCreateFilesOn? boolean
+---Enables cabal on file rename
+---
+---```lua
+---default = true
+---```
+---@field willRenameFilesOn? boolean
 
 ---@class _.lspconfig.settings.hie.Haskell.Plugin.CabalFmt.Config
 ---Set path to 'cabal-fmt' executable
@@ -396,6 +408,20 @@
 ---default = true
 ---```
 ---@field renameOn? boolean
+---Enables rename on file rename
+---
+---```lua
+---default = true
+---```
+---@field willRenameFilesOn? boolean
+
+---@class _.lspconfig.settings.hie.Haskell.Plugin.Retrie
+---Enables retrie plugin
+---
+---```lua
+---default = true
+---```
+---@field globalOn? boolean
 
 ---@class _.lspconfig.settings.hie.Haskell.Plugin.SemanticTokens.Config
 ---LSP semantic token type to use for typeclass methods
@@ -539,6 +565,7 @@
 ---@field ["pragmas-suggest"]? _.lspconfig.settings.hie.Haskell.Plugin.PragmasSuggest
 ---@field qualifyImportedNames? _.lspconfig.settings.hie.Haskell.Plugin.QualifyImportedNames
 ---@field rename? _.lspconfig.settings.hie.Haskell.Plugin.Rename
+---@field retrie? _.lspconfig.settings.hie.Haskell.Plugin.Retrie
 ---@field semanticTokens? _.lspconfig.settings.hie.Haskell.Plugin.SemanticTokens
 ---@field signatureHelp? _.lspconfig.settings.hie.Haskell.Plugin.SignatureHelp
 ---@field splice? _.lspconfig.settings.hie.Haskell.Plugin.Splice
@@ -641,7 +668,7 @@
 ---Prompt before performing any downloads.
 ---
 ---```lua
----default = "true"
+---default = true
 ---```
 ---@field promptBeforeDownloads? boolean
 ---An optional path where downloaded metadata will be stored. Check the default value [here](https://github.com/haskell/vscode-haskell#downloaded-binaries)
