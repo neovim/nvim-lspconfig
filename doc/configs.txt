@@ -9305,7 +9305,7 @@ Snippet to enable the language server: >lua
 
 
 Default config:
-- cmd (use "gF" to view): ../lsp/scilab_ls.lua:91
+- cmd (use "gF" to view): ../lsp/scilab_ls.lua:115
 - filetypes: >lua
   { "scilab" }
 - root_markers: >lua

@@ -12492,7 +12492,7 @@ vim.lsp.enable('scilab_ls')
 ```
 
 Default config:
-- `cmd`: [../lsp/scilab_ls.lua:91](../lsp/scilab_ls.lua#L91)
+- `cmd`: [../lsp/scilab_ls.lua:115](../lsp/scilab_ls.lua#L115)
 - `filetypes` :
   ```lua
   { "scilab" }
