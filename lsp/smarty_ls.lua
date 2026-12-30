@@ -20,7 +20,7 @@ return {
     local root = vim.fs.root(fname, { 'composer.json', '.git' })
 
     -- prefer cwd if root is a descendant
-    on_dir(root and vim.fs.relpath(cwd, root) and cwd)
+    on_dir(root and vim.fs.relpath(cwd, root) and cwd or root)
   end,
   settings = {
     smarty = {
