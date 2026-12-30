@@ -9,6 +9,8 @@
 ---@field server? "off"|"messages"|"verbose"
 
 ---@class _.lspconfig.settings.perlnavigator.Perlnavigator
+---Run perl -c inside a bubblewrap (bwrap) sandbox with no network access and a read-only filesystem. Linux only, requires bwrap to be installed. Cannot be set per workspace.
+---@field bubblewrapEnabled? boolean
 ---Enable warnings using -Mwarnings command switch
 ---
 ---```lua

@@ -189,6 +189,26 @@
 ---default = true
 ---```
 ---@field enable? boolean
+---Show a hint after `end` identifying a long function / if / loop block.
+---
+---Example:
+---
+---```lua
+---if ready then
+---    -- many lines...
+---end -- `if ready`
+---```
+---
+---```lua
+---default = true
+---```
+---@field endHint? boolean
+---Minimum number of lines before an `end` hint is shown.
+---
+---```lua
+---default = 25
+---```
+---@field endHintMinLines? integer
 ---Show name of enumerator when passing a literal value to a function
 ---that expects an enum.
 ---
@@ -544,6 +564,8 @@
 ---```lua
 ---default = {
 ---  enable = true,
+---  endHint = true,
+---  endHintMinLines = 25,
 ---  enumParamHint = false,
 ---  indexHint = true,
 ---  localHint = true,

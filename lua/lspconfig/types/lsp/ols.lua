@@ -100,6 +100,8 @@
 ---@field enable_inlay_hints_optional_result? boolean
 ---Turn on inlay hints for (non-default) parameters.
 ---@field enable_inlay_hints_params? boolean
+---Show the receiver prefix on implicit field accesses introduced by using statements, declarations, or procedure parameters.
+---@field enable_inlay_hints_using? boolean
 ---Turn on inlay hints for inferred variable and constant types.
 ---@field enable_inlay_hints_variable_types? boolean
 ---Enable go-to-definition to resolve overloaded procedures from procedure groups based on call arguments.

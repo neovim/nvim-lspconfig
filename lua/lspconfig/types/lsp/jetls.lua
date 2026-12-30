@@ -91,10 +91,10 @@
 ---default = 10
 ---```
 ---@field concretization_timeout? number|"inf"
----Debounce time in seconds before triggering full analysis after a file save. Higher values reduce analysis frequency but may delay diagnostic updates.
+---Longest time in seconds to wait after a file save before starting full analysis. It usually starts 1 second after the last save, but also waits for as long as the previous reanalysis took when files are saved right after it. Higher values reduce analysis frequency on large packages but may delay diagnostic updates.
 ---
 ---```lua
----default = 1
+---default = 5
 ---```
 ---@field debounce? number
 
