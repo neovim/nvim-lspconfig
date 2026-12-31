@@ -22,7 +22,13 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = get_command(),
+  cmd = function(dispatchers, config)
+    return vim.lsp.rpc.start(get_command(), dispatchers, {
+      cwd = config.cmd_cwd,
+      env = config.cmd_env,
+      detached = config.detached,
+    })
+  end,
   filetypes = { 'tablegen' },
   root_markers = { 'tablegen_compile_commands.yml', '.git' },
 }
