@@ -13681,7 +13681,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "star", "bzl", "BUILD.bazel" }
+  { "starlark", "bzl" }
   ```
 - `root_markers` :
   ```lua

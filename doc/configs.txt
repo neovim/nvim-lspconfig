@@ -10210,7 +10210,7 @@ Default config:
 - cmd: >lua
   { "starlark", "--lsp" }
 - filetypes: >lua
-  { "star", "bzl", "BUILD.bazel" }
+  { "starlark", "bzl" }
 - root_markers: >lua
   { ".git" }
 <
