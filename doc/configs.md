@@ -14460,10 +14460,7 @@ vim.lsp.enable('tblgen_lsp_server')
 ```
 
 Default config:
-- `cmd` :
-  ```lua
-  { "tblgen-lsp-server" }
-  ```
+- `cmd`: [../lsp/tblgen_lsp_server.lua:24](../lsp/tblgen_lsp_server.lua#L24)
 - `filetypes` :
   ```lua
   { "tablegen" }

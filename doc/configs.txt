@@ -10817,8 +10817,7 @@ Snippet to enable the language server: >lua
 
 
 Default config:
-- cmd: >lua
-  { "tblgen-lsp-server" }
+- cmd (use "gF" to view): ../lsp/tblgen_lsp_server.lua:24
 - filetypes: >lua
   { "tablegen" }
 - root_markers: >lua
