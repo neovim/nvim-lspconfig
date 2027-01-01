@@ -11,6 +11,6 @@
 ---@type vim.lsp.Config
 return {
   cmd = { 'starlark', '--lsp' },
-  filetypes = { 'star', 'bzl', 'BUILD.bazel' },
+  filetypes = { 'starlark', 'bzl' },
   root_markers = { '.git' },
 }
