@@ -62,7 +62,8 @@ local function make_cmd()
     command = ([[& '%s/%s/%s']]):format(bundle_path, module, script)
   else
     -- Let pwsh/powershell find the module path dynamically
-    local find_module_cmd = string.format('(Get-Module -ListAvailable -Name %s).ModuleBase', module)
+    local find_module_cmd =
+      string.format('Get-Module -ListAvailable -Name %s | Select-Object -First 1 -ExpandProperty ModuleBase', module)
 
     local stdout = vim.fn.system({ shell, '-NoProfile', '-Command', find_module_cmd })
 
