@@ -54,6 +54,21 @@ describe('lspconfig', function()
       end)
     end)
 
+    describe('insert_package_json', function()
+      it('does not modify the given list', function()
+        local util = require 'lspconfig.util'
+        local dir = vim.fn.tempname()
+        vim.fn.mkdir(dir, 'p')
+        vim.fn.writefile({ '{ "eslintConfig": {} }' }, dir .. '/package.json')
+
+        local root_files = { 'eslint.config.js' }
+        local res = util.insert_package_json(root_files, 'eslintConfig', dir .. '/a.js')
+        same({ 'eslint.config.js', 'package.json' }, res)
+        same({ 'eslint.config.js' }, root_files)
+        vim.fn.delete(dir, 'rf')
+      end)
+    end)
+
     describe('user commands', function()
       it('should translate command definition to nvim_create_user_command options', function()
         local util = require 'lspconfig.util'

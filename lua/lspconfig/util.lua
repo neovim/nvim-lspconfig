@@ -48,19 +48,22 @@ function M.root_pattern(...)
   end
 end
 
---- Appends `new_names` to `root_files` if `field` is found in any such file in any ancestor of `fname`.
+--- Returns a copy of `root_files`, extended with each of `new_names` for which `field` is found in any
+--- such file in any ancestor of `fname`.
 ---
 --- NOTE: search the result with `vim.fs.root()`, which checks all ancestors for each marker before
 --- the next one, as `root_markers` does. `vim.fs.find()` stops at the nearest directory with any of
 --- the markers ("breadth-first"), which is broken for multi-project workspaces:
 --- https://github.com/neovim/nvim-lspconfig/issues/3818#issuecomment-2848836794
 ---
---- @param root_files (string|string[])[] List of root markers to append to. Its entries are kept as they are, so a nested list keeps its equal priority in `vim.fs.root()` (Nvim 0.11.3+).
+--- @param root_files (string|string[])[] List of root markers to extend. Its entries are kept as they are, so a nested list keeps its equal priority in `vim.fs.root()` (Nvim 0.11.3+).
 --- @param new_names string[] Potential root-marker filenames (e.g. `{ 'package.json', 'package.json5' }`) to inspect for the given `field`.
 --- @param field string | string[] Field(s) to search for in the given `new_names` files.
 --- @param fname string Full path of the current buffer name to start searching upwards from.
 --- @param match_mode? 'all' | 'any' Match mode - all or any field passed as `field`
 function M.root_markers_with_field(root_files, new_names, field, fname, match_mode)
+  -- Callers may pass a table that they use for all buffers, so don't modify it.
+  root_files = vim.list_extend({}, root_files)
   local path = vim.fn.fnamemodify(fname, ':h')
   local found = vim.fs.find(new_names, { path = path, upward = true, type = 'file' })
   local fields = type(field) == 'string' and { field } or field
